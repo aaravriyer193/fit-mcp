@@ -34,10 +34,12 @@ def open_case(files:list[str]=[],message:str='')->dict:
 @tool('Add claims')
 def add_claims(case_id:str,claims:list[str])->dict:
     """List each separate thing the media or message claims, for example "Filmed in Dubai Marina" or "Taken at 5 pm on 30 December 2026"."""
-    c=core.read(case_id)
-    for t in claims[:20]:
-        if t.strip(): c['claims'].append(dict(n=len(c['claims'])+1,text=t.strip()[:500]))
-    core.write(c); return dict(claims=c['claims'],next='Call suggest_checks.')
+    with core.lock():
+        c=core.read(case_id)
+        for t in claims[:20]:
+            if t.strip(): c['claims'].append(dict(n=len(c['claims'])+1,text=t.strip()[:500]))
+        core.write(c)
+    return dict(claims=c['claims'],next='Call suggest_checks.')
 @tool('Suggest checks',ro=True)
 def suggest_checks(case_id:str)->dict:
     """Lists the checks that can help with this case and what each one needs."""
@@ -51,12 +53,19 @@ def suggest_checks(case_id:str)->dict:
     if K&{'audio','video'}: add('transcribe','Finds what is said.'); add('check_ai_voice','Looks for signs that AI made the voice.'); add('find_sounds','Lists background sounds.'); add('find_audio_cuts','Finds sudden changes in the background.'); add('find_tones','Finds steady hums.')
     if len(c['files'])>1: add('compare_copies','Shows what differs between two copies.')
     if re.search(r'https?:|www\.|\b[\w-]+\.(com|net|org|info|xyz|top|shop|ae|io|co|app|site|online)\b',T): [add(a,b) for a,b in(('check_website_age','New sites are common in scams.'),('check_copycat_address','Spots names that imitate a known brand.'),('check_reported_site','Looks in a public phishing list.'),('find_related_sites','Lists other sites on the same certificates.'))]
-    return dict(checks=o,also='Use add_observation for something you can see that no tool covers. It counts as a weak clue.')
+    return dict(checks=o,also='Use add_observation for something you can see that no tool covers, and add_web_finding for facts from web pages. If the first checks settle nothing, look closer and try others before you stop.')
 S=Literal['contradicts','supports','neutral']
 @tool('Add an observation')
-def add_observation(case_id:str,what_you_see:str,stance:S,claim:int|None=None,limits:str='')->dict:
-    """Record something visible or audible that no tool checks, such as a road marking or a building that did not exist yet. Always counted as one weak clue."""
-    return core.card(case_id,'add_observation','observed',what_you_see[:600],stance,'weak',claim,limits=[limits or 'This is the agent\'s own observation and can be wrong.'],key='observation:'+what_you_see[:60])
+def add_observation(case_id:str,what_you_see:str,stance:S,claim:int|None=None,limits:str='',kind:Literal['place','time','look','listen','links','other']='other')->dict:
+    """Record something visible or audible that no tool checks, such as a road marking or a building that did not exist yet. Always counted as a weak clue. kind says what it is about: the place, the time, how the picture looks, the sound, or a link. Do not record something that only repeats the claim."""
+    return core.card(case_id,'add_observation','observed' if kind=='other' else kind,what_you_see[:600],stance,'weak',claim,limits=[limits or 'This is the agent\'s own observation and can be wrong.'],key='observation:'+what_you_see[:60])
+@tool('Add a web finding')
+def add_web_finding(case_id:str,finding:str,stance:S,sources:list[str],claim:int|None=None)->dict:
+    """Record a fact you found by searching the web that bears on a claim, with the full https links of the pages that state it. Pages from two or more different websites make it a strong clue, one makes it weak. Only use pages you have really seen."""
+    from .links import host,reg
+    u=[x.strip()[:600] for x in sources if x.strip().lower().startswith('https://')][:8]; sites=sorted({reg(host(x)) for x in u})
+    if not sites: raise FitError('Give at least one full https:// link to a page that states this.')
+    return core.card(case_id,'add_web_finding','source',finding[:600],stance,'strong' if len(sites)>=2 else 'weak',claim,dict(sources=u,websites=sites),['Web pages can be wrong or copy each other. Open the links and check.'],key='web:'+finding[:60])
 @tool('Find a place',net=True,ro=True)
 def find_place(name:str)->dict:
     """Turns a place name into map coordinates using OpenStreetMap. Use this before check_sun or check_weather."""
@@ -194,7 +203,8 @@ def find_related_sites(case_id:str,address:str)->dict:
 @tool('Weigh the evidence')
 def weigh_evidence(case_id:str)->dict:
     """Applies the fixed rules and returns the verdict: Impossible, Doesn't add up, No conflict found, or Not enough to tell."""
-    c=core.read(case_id); c['verdict']=core.weigh(c); core.write(c); return dict(**c['verdict'],evidence=[{k:e[k] for k in('n','tool','claim','finding','stance','strength')} for e in c['evidence']],rule='Do not change this verdict or call anything proven real.')
+    with core.lock(): c=core.read(case_id); c['verdict']=core.weigh(c); core.write(c)
+    return dict(**c['verdict'],evidence=[{k:e[k] for k in('n','tool','claim','finding','stance','strength')} for e in c['evidence']],rule='Do not change this verdict or call anything proven real.')
 @tool('Write the report')
 def write_report(case_id:str)->str:
     """Returns the finished report in Markdown, with every finding, its proof and its limits."""

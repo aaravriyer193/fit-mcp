@@ -1,5 +1,7 @@
 """Cases, evidence cards and the fixed verdict rules."""
-import hashlib,json,os,re,secrets,shutil,subprocess,time
+import contextlib,hashlib,json,os,re,secrets,shutil,subprocess,threading,time
+try: import fcntl
+except ImportError: fcntl=None
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent.parent; CASES=Path(os.environ.get('FIT_CASES',ROOT/'cases')); MODELS=ROOT/'models'; MAX=500_000_000
 GROUPS=('look','listen','place','time','source','links','observed')
@@ -51,7 +53,17 @@ def file(cid,n,kinds=None):
             if kinds and f['kind'] not in kinds: raise FitError(f"File {n} is {f['kind']}; this check needs {' or '.join(kinds)}.")
             return _dir(cid)/f['stored'],f
     raise FitError(f'No file {n} in this case.')
-def card(cid,tool,group,finding,stance='neutral',strength='weak',claim=None,proof=None,limits=(),key=None):
+_t=threading.RLock()
+@contextlib.contextmanager
+def lock():
+    """One writer at a time, across threads and processes, so checks running side by side never lose evidence."""
+    CASES.mkdir(parents=True,exist_ok=True)
+    with _t,open(CASES/'.lock','w') as f:
+        if fcntl: fcntl.flock(f,fcntl.LOCK_EX)
+        yield
+def card(*a,**k):
+    with lock(): return _card(*a,**k)
+def _card(cid,tool,group,finding,stance='neutral',strength='weak',claim=None,proof=None,limits=(),key=None):
     """stance: contradicts | supports | neutral | unknown.  strength: hard | strong | weak"""
     assert group in GROUPS and stance in('contradicts','supports','neutral','unknown') and strength in('hard','strong','weak')
     c=read(cid)
@@ -67,7 +79,7 @@ def weigh(c):
     if hard: v,w='Impossible','An exact check contradicts the claim.'
     elif strong or len(groups)>=2: v,w="Doesn't add up",'A strong clue disagrees with the claim.' if strong else 'Separate kinds of clue disagree with the claim.'
     elif bad: v,w='Not enough to tell','Only one weak clue disagrees.'
-    elif len({e['group'] for e in good if e['strength']!='weak'})>=2: v,w='No conflict found','Checks of at least two kinds agree with the claim. This does not prove it is real.'
+    elif len({e['group'] for e in good})>=2 and any(e['strength']!='weak' for e in good): v,w='No conflict found','Different kinds of check agree with the claim, at least one of them strongly. This does not prove it is real.'
     else: v,w='Not enough to tell','Too few useful checks could test the claim.'
     return dict(verdict=v,why=w,against=[e['n'] for e in bad],agrees=[e['n'] for e in good],useful_checks=len(ran),all_checks=len(E))
 def delete(cid): shutil.rmtree(_dir(cid))

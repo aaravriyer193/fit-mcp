@@ -39,7 +39,7 @@ Then ask: *"Use F.I.T. to check photo.jpg. The post says it was taken in Dubai M
 
 | Group | Tools |
 |---|---|
-| Run a case | `open_case` `add_claims` `suggest_checks` `find_place` `add_observation` `weigh_evidence` `write_report` `delete_case` |
+| Run a case | `open_case` `add_claims` `suggest_checks` `find_place` `add_observation` `add_web_finding` `weigh_evidence` `write_report` `delete_case` |
 | Time | `check_sun` `check_weather` |
 | Source | `check_file_info` `check_content_credentials` `compare_copies` |
 | Look | `check_ai_image` `read_signs` |
@@ -52,7 +52,7 @@ Then ask: *"Use F.I.T. to check photo.jpg. The post says it was taken in Dubai M
 
 - **Impossible:** an exact check disagrees, and a person confirmed the measurements. Only the sun check can do this today.
 - **Doesn't add up:** one strong clue disagrees, or weak clues of two different kinds do.
-- **No conflict found:** two kinds of check agree with the claim, not counting weak ones, and nothing disagrees.
+- **No conflict found:** two different kinds of check agree with the claim, at least one of them strongly, and nothing disagrees. This is not "real".
 - **Not enough to tell:** anything else.
 
 The full flow is in [FLOW.md](FLOW.md).

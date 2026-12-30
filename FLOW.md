@@ -30,5 +30,5 @@ The other 3 of the 32 tools are the "Think" ones: pull out claims, weigh evidenc
 ## Verdict rules (as built)
 - **Impossible:** an exact check disagrees, and a person confirmed the measurements.
 - **Doesn't add up:** one strong clue disagrees, or weak clues of two different kinds do.
-- **No conflict found:** two kinds of check agree, not counting weak ones, and none disagree. This is not "real".
+- **No conflict found:** two different kinds of check agree with the claim, at least one of them strongly, and nothing disagrees. This is not "real".
 - **Not enough to tell:** anything else.
