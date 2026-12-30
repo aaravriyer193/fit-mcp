@@ -1,16 +1,18 @@
 """Builds every logo file from one set of shapes. Needs macOS for the PNGs."""
 from pathlib import Path
-B=Path(__file__).parent; INK='#15171C'; PAPER='#F6F5F1'; ODD='#FF4A1C'
-def f(x,y,u,c,odd=ODD): # u = one unit; the F is 9 wide and 12 tall
-    p=lambda v:f'{v:.2f}'.rstrip('0').rstrip('.')
-    ax,ay,aw,ah=x+4.05*u,y+5.15*u,4.7*u,2.8*u
-    return f'<path fill="{c}" d="M{p(x)} {p(y)}h{p(9*u)}v{p(3*u)}h{p(-6*u)}v{p(9*u)}h{p(-3*u)}z"/><rect fill="{odd}" x="{p(ax)}" y="{p(ay)}" width="{p(aw)}" height="{p(ah)}" transform="rotate(-11 {p(ax+aw/2)} {p(ay+ah/2)})"/>'
-def word(x,y,u,c):
-    r=lambda a,b,w,h:f'<rect fill="{c}" x="{x+a*u:g}" y="{y+b*u:g}" width="{w*u:g}" height="{h*u:g}"/>'
-    return f(x,y,u,c)+r(11.5,0,3,12)+f'<path fill="{c}" d="M{x+17*u:g} {y:g}h{10*u:g}v{3*u:g}h{-3.5*u:g}v{9*u:g}h{-3*u:g}v{-9*u:g}h{-3.5*u:g}z"/>'
-def svg(w,h,b,bg=None,rx=0): return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" role="img" aria-label="F.I.T.">'+(f'<rect width="{w}" height="{h}" rx="{rx}" fill="{bg}"/>' if bg else '')+b+'</svg>\n'
-O={'icon.svg':svg(512,512,f(130,94,27,PAPER),INK,112),'mark.svg':svg(108,132,f(6,6,10,INK)),'mark-dark.svg':svg(108,132,f(6,6,10,PAPER)),'logo.svg':svg(282,132,word(6,6,10,INK)),'logo-dark.svg':svg(282,132,word(6,6,10,PAPER)),
- 'social.svg':svg(1280,640,word(370,200,20,PAPER),INK)}
+B=Path(__file__).parent; INK='#10141B'; PAPER='#EEF2F7'; ODD='#FF5A2B'
+F='M12 6h80a6 6 0 0 1 6 6v18a6 6 0 0 1-6 6H40a4 4 0 0 0-4 4v80a6 6 0 0 1-6 6H12a6 6 0 0 1-6-6V12a6 6 0 0 1 6-6z'
+T='M186 6h96a6 6 0 0 1 6 6v18a6 6 0 0 1-6 6h-29a4 4 0 0 0-4 4v80a6 6 0 0 1-6 6h-18a6 6 0 0 1-6-6V40a4 4 0 0 0-4-4h-29a6 6 0 0 1-6-6V12a6 6 0 0 1 6-6z'
+BAR=f'<rect x="52" y="54" width="50" height="28" rx="5" fill="{ODD}" transform="rotate(-14 77 68)"/>'
+GLOW=lambda i,x,y,r,o=.6:f'<defs><radialGradient id="{i}" gradientUnits="userSpaceOnUse" cx="{x}" cy="{y}" r="{r}"><stop offset="0" stop-color="{ODD}" stop-opacity="{o}"/><stop offset="1" stop-color="{ODD}" stop-opacity="0"/></radialGradient></defs>'
+f=lambda c:f'<path fill="{c}" d="{F}"/>{BAR}'
+word=lambda c:f(c)+f'<rect x="128" y="6" width="30" height="120" rx="6" fill="{c}"/><path fill="{c}" d="{T}"/>'
+svg=lambda w,h,b,v=None:f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{v or f"0 0 {w} {h}"}" role="img" aria-label="F.I.T.">{b}</svg>\n'
+stars=lambda L:''.join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="#dbe7ff" opacity="{o}"/>' for x,y,r,o in L)
+import random; R=random.Random(4); S=stars([(R.randrange(1280),R.randrange(640),R.choice([1,1,1.4,2.2]),round(R.uniform(.25,.95),2)) for _ in range(110)])
+O={'icon.svg':svg(512,512,GLOW('g',318,254,230)+f'<rect width="512" height="512" rx="116" fill="#0C1016"/><rect width="512" height="512" rx="116" fill="url(#g)"/><g transform="translate(116 72) scale(2.78)">{f(PAPER)}</g>'),
+ 'mark.svg':svg(108,132,f(INK)),'mark-dark.svg':svg(108,132,f(PAPER)),'logo.svg':svg(294,132,word(INK)),'logo-dark.svg':svg(294,132,word(PAPER)),
+ 'social.svg':svg(1280,640,GLOW('g',517,300,420,.5)+f'<rect width="1280" height="640" fill="#07090D"/>{S}<rect width="1280" height="640" fill="url(#g)"/><g transform="translate(346 188) scale(2)">{word(PAPER)}</g>')}
 for n,s in O.items(): (B/n).write_text(s)
 def png(n,o,w,h):
     from AppKit import NSImage,NSBitmapImageRep,NSGraphicsContext,NSMakeRect,NSDeviceRGBColorSpace
