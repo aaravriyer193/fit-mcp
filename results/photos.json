@@ -1,0 +1,22 @@
+{
+ "sun": {
+  "true_claims": 73,
+  "true_wrongly_contradicted": 3,
+  "true_supported": 64,
+  "false_claims_12h": 73,
+  "false_caught": 63,
+  "false_supported": 8
+ },
+ "weather": {
+  "clear": [
+   10,
+   0,
+   5
+  ],
+  "grey": [
+   8,
+   0,
+   7
+  ]
+ }
+}

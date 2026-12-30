@@ -1,0 +1,11 @@
+{
+ "photos": 88,
+ "flagged_weak": 0.0,
+ "flagged_strong": 0.0,
+ "compare": {
+  "pictures": 44,
+  "copy_recognised": 1.0,
+  "untouched_wrongly_marked": 0.0,
+  "pasted_area_found": 1.0
+ }
+}

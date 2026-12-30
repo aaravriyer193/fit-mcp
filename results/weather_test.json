@@ -1,0 +1,34 @@
+{
+ "rain": {
+  "true_reports": 732,
+  "wrongly_contradicted": 0.0027,
+  "true_supported": 0.869,
+  "false_reports": 894,
+  "false_caught": 0.438,
+  "false_supported": 0.085
+ },
+ "snow falling": {
+  "true_reports": 92,
+  "wrongly_contradicted": 0.0,
+  "true_supported": 0.391,
+  "false_reports": 894,
+  "false_caught": 0.814,
+  "false_supported": 0.022
+ },
+ "clear sky": {
+  "true_reports": 894,
+  "wrongly_contradicted": 0.0078,
+  "true_supported": 0.465,
+  "false_reports": 732,
+  "false_caught": 0.541,
+  "false_supported": 0.003
+ },
+ "overcast": {
+  "true_reports": 887,
+  "wrongly_contradicted": 0.0056,
+  "true_supported": 0.802,
+  "false_reports": 894,
+  "false_caught": 0.308,
+  "false_supported": 0.196
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "checks": 38,
+ "failed": [
+  "find_related_sites"
+ ],
+ "peak_mb": 1114,
+ "by_tool": {
+  "start": 77,
+  "open_case": 128,
+  "find_place": 97,
+  "check_weather": 98,
+  "check_content_credentials": 102,
+  "check_ai_image": 281,
+  "read_signs": 314,
+  "compare_copies": 372,
+  "check_ai_voice": 616,
+  "find_sounds": 158,
+  "transcribe": 1114,
+  "find_audio_cuts": 254,
+  "find_tones": 244,
+  "check_website_age": 119,
+  "check_reported_site": 128,
+  "find_related_sites": 128,
+  "write_report": 128,
+  "check_sun": 128,
+  "idle": 128
+ }
+}

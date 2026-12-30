@@ -1,0 +1,20 @@
+{
+ "normal sites": {
+  "scam": 4000,
+  "caught": 0.469,
+  "caught_strong": 0.339,
+  "old_rules_caught": 0.07,
+  "honest": 4000,
+  "flagged": 0.0198,
+  "flagged_strong": 0.0035
+ },
+ "free-hosted sites": {
+  "scam": 4000,
+  "caught": 0.656,
+  "caught_strong": 0.558,
+  "old_rules_caught": 0.081,
+  "honest": 206,
+  "flagged": 0.0388,
+  "flagged_strong": 0.0097
+ }
+}

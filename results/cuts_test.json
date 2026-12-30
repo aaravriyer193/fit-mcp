@@ -1,0 +1,16 @@
+{
+ "whole": 120,
+ "joined": 120,
+ "auc": 0.632,
+ "whole_percentiles": {
+  "50": 0.0,
+  "90": 9.5,
+  "95": 10.3,
+  "99": 15.3
+ },
+ "joined_caught_weak": 0.392,
+ "joined_caught_strong": 0.158,
+ "whole_flagged_weak": 0.142,
+ "whole_flagged_strong": 0.033,
+ "right_second": 0.258
+}

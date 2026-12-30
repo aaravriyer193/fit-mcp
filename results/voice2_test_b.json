@@ -1,0 +1,116 @@
+{
+ "new": {
+  "clean": {
+   "error": 0.0,
+   "ai_caught": 0.946,
+   "ai_strong": 0.852,
+   "real_flagged": 0.0,
+   "real_strong": 0.0
+  },
+  "whatsapp": {
+   "error": 0.001,
+   "ai_caught": 0.937,
+   "ai_strong": 0.834,
+   "real_flagged": 0.0,
+   "real_strong": 0.0
+  },
+  "phone": {
+   "error": 0.001,
+   "ai_caught": 0.934,
+   "ai_strong": 0.829,
+   "real_flagged": 0.0,
+   "real_strong": 0.0
+  },
+  "forwarded": {
+   "error": 0.005,
+   "ai_caught": 0.862,
+   "ai_strong": 0.721,
+   "real_flagged": 0.0,
+   "real_strong": 0.0
+  },
+  "groups_whatsapp": {
+   "DeepGram": 0.93,
+   "Indri-TTS-0.1": 0.96,
+   "Kani-TTS-370M": 0.7,
+   "Marvis-TTS": 1.0,
+   "MatchaTTS": 1.0,
+   "Microsoft VibeVoice 1.5B": 0.8,
+   "Microsoft VibeVoice Large": 0.9,
+   "Qwen2.5-Omni": 0.99,
+   "Resemble.ai (April 12th, 2025)": 0.99,
+   "Ringg Squirrel TTS v1.0": 0.99,
+   "Step-Audio-EditX": 0.99,
+   "eleven_b_de": 0.93,
+   "eleven_b_en": 0.96,
+   "eleven_b_es": 0.95,
+   "eleven_b_fr": 0.93,
+   "eleven_b_nl": 0.95,
+   "fleurs_ar_eg": 0.0,
+   "fleurs_hi_in": 0.0,
+   "fleurs_ur_pk": 0.0,
+   "mac_Lekha": 1.0,
+   "mac_Majed": 1.0,
+   "parler_tts_large_v1": 1.0,
+   "vixTTS": 1.0
+  }
+ },
+ "old": {
+  "clean": {
+   "error": 0.018,
+   "ai_caught": 0.715,
+   "ai_strong": 0.408,
+   "real_flagged": 0.0,
+   "real_strong": 0.0
+  },
+  "whatsapp": {
+   "error": 0.025,
+   "ai_caught": 0.697,
+   "ai_strong": 0.342,
+   "real_flagged": 0.0,
+   "real_strong": 0.0
+  },
+  "phone": {
+   "error": 0.021,
+   "ai_caught": 0.7,
+   "ai_strong": 0.37,
+   "real_flagged": 0.0,
+   "real_strong": 0.0
+  },
+  "forwarded": {
+   "error": 0.085,
+   "ai_caught": 0.598,
+   "ai_strong": 0.237,
+   "real_flagged": 0.008,
+   "real_strong": 0.0
+  },
+  "groups_whatsapp": {
+   "DeepGram": 0.82,
+   "Indri-TTS-0.1": 0.95,
+   "Kani-TTS-370M": 0.48,
+   "Marvis-TTS": 0.99,
+   "MatchaTTS": 0.92,
+   "Microsoft VibeVoice 1.5B": 0.65,
+   "Microsoft VibeVoice Large": 0.71,
+   "Qwen2.5-Omni": 0.85,
+   "Resemble.ai (April 12th, 2025)": 0.79,
+   "Ringg Squirrel TTS v1.0": 0.97,
+   "Step-Audio-EditX": 0.9,
+   "eleven_b_de": 0.16,
+   "eleven_b_en": 0.17,
+   "eleven_b_es": 0.12,
+   "eleven_b_fr": 0.13,
+   "eleven_b_nl": 0.2,
+   "fleurs_ar_eg": 0.0,
+   "fleurs_hi_in": 0.0,
+   "fleurs_ur_pk": 0.0,
+   "mac_Lekha": 1.0,
+   "mac_Majed": 0.97,
+   "parler_tts_large_v1": 0.85,
+   "vixTTS": 0.86
+  }
+ },
+ "clips": {
+  "ai": 1979,
+  "real": 518
+ }
+}

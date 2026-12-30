@@ -1,0 +1,26 @@
+{
+ "clips": 100,
+ "right_in_top5": 0.75,
+ "by_sound": {
+  "airplane": "4/6",
+  "car_horn": "1/6",
+  "chirping_birds": "2/3",
+  "church_bells": "6/6",
+  "clapping": "5/5",
+  "crickets": "3/5",
+  "crying_baby": "5/5",
+  "dog": "0/1",
+  "engine": "6/6",
+  "footsteps": "4/5",
+  "helicopter": "3/5",
+  "keyboard_typing": "6/6",
+  "laughing": "4/4",
+  "rain": "3/4",
+  "sea_waves": "5/5",
+  "siren": "6/6",
+  "thunderstorm": "2/2",
+  "train": "7/7",
+  "vacuum_cleaner": "2/5",
+  "wind": "1/8"
+ }
+}

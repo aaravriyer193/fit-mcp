@@ -1,0 +1,43 @@
+{
+ "ai": 195,
+ "real": 320,
+ "auc": 0.989,
+ "ai_caught": 0.938,
+ "ai_strong": 0.856,
+ "real_flagged": 0.041,
+ "real_strong": 0.006,
+ "groups": {
+  "DFGAN": [
+   90,
+   1.0
+  ],
+  "Firefly_Image3": [
+   2,
+   0.5
+  ],
+  "Hourglass": [
+   90,
+   0.7
+  ],
+  "Imagen3": [
+   1,
+   1.0
+  ],
+  "MidjourneyV6_1": [
+   1,
+   1.0
+  ],
+  "kvikontent_midjourney_v6": [
+   11,
+   1.0
+  ],
+  "real LAION": [
+   260,
+   0.01
+  ],
+  "real imagenet": [
+   60,
+   0.0
+  ]
+ }
+}

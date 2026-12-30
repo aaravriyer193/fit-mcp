@@ -1,0 +1,42 @@
+{
+ "high quality": {
+  "ai": 201,
+  "real": 425,
+  "auc": 0.991,
+  "real_score_percentiles": {
+   "50": -10.5,
+   "90": -6.17,
+   "95": -4.82,
+   "99": -1.76
+  },
+  "ai_caught_weak": 0.945,
+  "ai_caught_strong": 0.871,
+  "real_flagged_weak": 0.045,
+  "real_flagged_strong": 0.014,
+  "caught_by_tool": {
+   "FLUX-dev": 0.83,
+   "GALIP": 0.96,
+   "MidjourneyV5_2": 0.83
+  }
+ },
+ "sent by chat app": {
+  "ai": 201,
+  "real": 425,
+  "auc": 0.981,
+  "real_score_percentiles": {
+   "50": -10.88,
+   "90": -6.82,
+   "95": -5.49,
+   "99": -3.07
+  },
+  "ai_caught_weak": 0.831,
+  "ai_caught_strong": 0.622,
+  "real_flagged_weak": 0.026,
+  "real_flagged_strong": 0.005,
+  "caught_by_tool": {
+   "FLUX-dev": 0.68,
+   "GALIP": 0.63,
+   "MidjourneyV5_2": 0.55
+  }
+ }
+}

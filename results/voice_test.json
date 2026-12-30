@@ -1,0 +1,71 @@
+{
+ "clean": {
+  "error": 0.065,
+  "ai": 289,
+  "real": 482,
+  "ai_caught_weak": 0.581,
+  "ai_caught_strong": 0.284,
+  "real_flagged_weak": 0.004,
+  "real_flagged_strong": 0.0
+ },
+ "whatsapp": {
+  "error": 0.074,
+  "ai": 289,
+  "real": 482,
+  "ai_caught_weak": 0.574,
+  "ai_caught_strong": 0.246,
+  "real_flagged_weak": 0.0,
+  "real_flagged_strong": 0.0
+ },
+ "phone": {
+  "error": 0.077,
+  "ai": 289,
+  "real": 482,
+  "ai_caught_weak": 0.616,
+  "ai_caught_strong": 0.249,
+  "real_flagged_weak": 0.0,
+  "real_flagged_strong": 0.0
+ },
+ "by_group_whatsapp": {
+  "el": {
+   "n": 173,
+   "flagged_weak": 0.36,
+   "flagged_strong": 0.12
+  },
+  "hu": {
+   "n": 116,
+   "flagged_weak": 0.89,
+   "flagged_strong": 0.44
+  },
+  "libri": {
+   "n": 70,
+   "flagged_weak": 0.0,
+   "flagged_strong": 0.0
+  },
+  "yt_0004": {
+   "n": 27,
+   "flagged_weak": 0.0,
+   "flagged_strong": 0.0
+  },
+  "yt_0005": {
+   "n": 19,
+   "flagged_weak": 0.0,
+   "flagged_strong": 0.0
+  },
+  "yt_0008": {
+   "n": 157,
+   "flagged_weak": 0.0,
+   "flagged_strong": 0.0
+  },
+  "yt_0011": {
+   "n": 105,
+   "flagged_weak": 0.0,
+   "flagged_strong": 0.0
+  },
+  "yt_0012": {
+   "n": 104,
+   "flagged_weak": 0.0,
+   "flagged_strong": 0.0
+  }
+ }
+}

@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "fit": { "command": "uv", "args": ["run", "--quiet", "fit-mcp"] }
+  }
+}
